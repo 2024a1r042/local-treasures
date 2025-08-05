@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOCAL TREASURES | Handcrafted Artisan Marketplace</title>
+    <style>
+        :root {
+            --primary: #A64B2A;     
+            --secondary: #264653;   
+            --accent: #E9C46A;       
+            --dark: #2A2A2A;         
+            --light: #FAF3E0;        
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--primary);
+            color: var(--light);
+            padding: 1.5rem 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--light);
+            padding: 5rem 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: var(--light);
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .section-title {
+            text-align: center;
+            margin: 4rem 0 2rem;
+            font-size: 2rem;
+            color: var(--primary);
+        }
+
+        .artisans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .artisan-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .artisan-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-image {
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .artisan-card:hover .card-image img {
+            transform: scale(1.05);
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card-content h3 {
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .card-content p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .price {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        .categories {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .category-btn {
+            padding: 0.5rem 1rem;
+            background-color: var(--light);
+            border: 1px solid var(--secondary);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .category-btn.active {
+            background-color: var(--secondary);
+            color: var(--light);
+        }
+
+        .category-btn:hover {
+            background-color: var(--secondary);
+            color: var(--light);
+        }
+
+        .testimonials {
+            background-color: var(--secondary);
+            padding: 4rem 0;
+            color: var(--light);
+        }
+
+        .testimonial-slider {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .testimonial-slider p {
+            font-size: 1.2rem;
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-author {
+            font-weight: 700;
+        }
+
+        .newsletter {
+            background-color: var(--light);
+            border-top: 3px solid var(--accent);
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+            gap: 0.5rem;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 0.8rem 1rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+        }
+
+        .newsletter-form button {
+            padding: 0.8rem 1.5rem;
+            background-color: var(--primary);
+            color: var(--light);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .newsletter-form button:hover {
+            background-color: var(--dark);
+        }
+
+        footer {
+            background-color: var(--dark);
+            color: var(--light);
+            padding: 3rem 0 1.5rem;
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            gap: 2rem;
+            margin: 1.5rem 0;
+        }
+
+        .footer-links a {
+            color: var(--light);
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .social-icons a {
+            color: var(--light);
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            margin-top: 2rem;
+            color: #aaa;
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                width: 70%;
+                height: calc(100vh - 70px);
+                background-color: var(--primary);
+                flex-direction: column;
+                align-items: center;
+                padding-top: 2rem;
+                transition: all 0.5s ease;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .newsletter-form button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">LOCAL <span>TREASURES</span></div>
+                <button class="mobile-menu-btn">☰</button>
+                <ul class="nav-links">
+                    <li><a href="#artisans">Artisans</a></li>
+                    <li><a href="#categories">Categories</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Discover Handcrafted Local Treasures</h1>
+            <p>Connect with talented artisans in your community and own unique pieces crafted with passion and tradition.</p>
+            <a href="#artisans" class="btn">Explore Artisans</a>
+        </div>
+    </section>
+
+    <section id="artisans" class="container">
+        <h2 class="section-title">Featured Artisans</h2>
+        
+        <div id="categories" class="categories">
+            <button class="category-btn active" data-category="all">All</button>
+            <button class="category-btn" data-category="pottery">Pottery</button>
+            <button class="category-btn" data-category="textiles">Textiles</button>
+            <button class="category-btn" data-category="woodwork">Woodwork</button>
+            <button class="category-btn" data-category="jewelry">Jewelry</button>
+             <button class="category-btn" data-category="decor">Decor</button>
+        </div>
+
+        <div class="artisans-grid" id="artisans-container">
+            <!-- Artisans will be loaded here via JavaScript -->
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">What Our Community Says</h2>
+            <div class="testimonial-slider">
+                <p>"Local Treasures helped me turn my passion into a sustainable business. The support from customers has been incredible!"</p>
+                <div class="testimonial-author">- Vedang Mehta, Ceramic Artist</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="newsletter">
+        <div class="container">
+            <h2 class="section-title" style="color: var(--secondary);">Stay Updated</h2>
+            <p>Join our newsletter to receive updates on new artisans, seasonal collections, and special events.</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Your email address" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <div class="logo" style="margin-bottom: 1rem;">LOCAL <span>TREASURES</span></div>
+            <p>Supporting local artisans since 2024</p>
+            
+            <ul class="footer-links">
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Sell With Us</a></li>
+                <li><a href="#">FAQ</a></li>
+                <li><a href="#">Contact</a></li>
+                <li><a href="#">Privacy Policy</a></li>
+            </ul>
+            
+            <div class="social-icons">
+                <a href="#">📱</a>
+                <a href="#">📷</a>
+                <a href="#">💻</a>
+                <a href="#">📌</a>
+            </div>
+            
+            <div class="copyright">
+                &copy; 2024 Local Treasures. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile menu toggle
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            const navLinks = document.querySelector('.nav-links');
+            
+            mobileMenuBtn.addEventListener('click', function() {
+                navLinks.classList.toggle('active');
+            });
+
+            // Sample artisan data
+            const artisans = [
+                {
+                    id: 1,
+                    name: "Solitude at Dusk",
+                    artisan: "Tanvi's Craft Studio",
+                    description: "Hand-painted canvas that captures the raw beauty of nature.",
+                    price: "₹3,500 - ₹8,000",
+                    image: "https://tse4.mm.bing.net/th/id/OIP.gv692UIb4JAkeWmNoy55tgHaJ4?w=1140&h=1520&rs=1&pid=ImgDetMain&o=7&rm=3?w=600&h=400&fit=crop",
+                    category: "decor"
+                },
+                {
+                    id: 2,
+                    name: "Ceramic Tableware",
+                    artisan: "Clay & Fire Pottery",
+                    description: "Functional stoneware with organic forms and glazes inspired by nature.",
+                    price: "₹2,000 - ₹7,000",
+                    image: "https://i.pinimg.com/736x/91/a8/f6/91a8f69dfe4f8db99336ee5dd1b0039c.jpg?w=600&h=400&fit=crop",
+                    category: "pottery"
+                },
+                {
+                    id: 3,
+                    name: "Walnut Wood Cutting Boards",
+                    artisan: "Timber & Grain",
+                    description: "Handcrafted walnut cutting boards with food-safe finishes.",
+                    price: "₹5,000 - ₹12,000",
+                    image: "https://i.etsystatic.com/38292171/r/il/740c8e/4308922223/il_300x300.4308922223_5lyq.jpg?w=600&h=400&fit=crop",
+                    category: "woodwork"
+                },
+                {
+                    id: 4,
+                    name: "Silver Chunky Pendants",
+                    artisan: "VED Jewelry",
+                    description: "Modern jewelry pieces featuring ethically sourced natural stones.",
+                    price: "₹6,000 - ₹18,000",
+                    image: "https://i.pinimg.com/originals/e0/9e/35/e09e3544a3b94f37f68a97f43a89fd0e.png?w=600&h=400&fit=crop",
+                    category: "jewelry"
+                },
+                {
+                    id: 5,
+                    name: "Indigo Dyed Scarves",
+                    artisan: "Blue Thread Studio",
+                    description: "Hand-dyed indigo scarves with geometric patterns.",
+                    price: "₹4,000 - ₹6,000",
+                    image: "https://tse2.mm.bing.net/th/id/OIP.uXHKngHd6gSHJ78vZyBaGwHaJ4?rs=1&pid=ImgDetMain&o=7&rm=3?w=600&h=400&fit=crop",
+                    category: "textiles"
+                },
+                {
+                    id: 6,
+                    name: "Hand-Thrown Mugs",
+                    artisan: "Earth & Mug Ceramics",
+                    description: "Cozy mugs with unique glazes, perfect for morning coffee.",
+                    price: "₹1,500 - ₹2,500",
+                    image: "https://tse2.mm.bing.net/th/id/OIP.DRXR3UtS6sJnVE1wMFQV8wHaHX?w=1783&h=1773&rs=1&pid=ImgDetMain&o=7&rm=3?w=600&h=400&fit=crop",
+                    category: "pottery"
+                }
+            ];
+
+            // Display artisans
+            const artisansContainer = document.getElementById('artisans-container');
+            
+            function displayArtisans(category = 'all') {
+                artisansContainer.innerHTML = '';
+                
+                const filteredArtisans = category === 'all' 
+                    ? artisans 
+                    : artisans.filter(artisan => artisan.category === category);
+                
+                filteredArtisans.forEach(artisan => {
+                    const artisanCard = document.createElement('div');
+                    artisanCard.className = 'artisan-card';
+                    artisanCard.innerHTML = `
+                        <div class="card-image">
+                            <img src="${artisan.image}" alt="${artisan.name} by ${artisan.artisan}" />
+                        </div>
+                        <div class="card-content">
+                            <h3>${artisan.name}</h3>
+                            <p class="artisan">by ${artisan.artisan}</p>
+                            <p>${artisan.description}</p>
+                            <p class="price">${artisan.price}</p>
+                        </div>
+                    `;
+                    artisansContainer.appendChild(artisanCard);
+                });
+            }
+            
+            // Initial display
+            displayArtisans();
+            
+            // Category filtering
+            const categoryButtons = document.querySelectorAll('.category-btn');
+            categoryButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    categoryButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    const category = this.getAttribute('data-category');
+                    displayArtisans(category);
+                });
+            });
+            
+            // Newsletter form submission
+            const newsletterForm = document.querySelector('.newsletter-form');
+            newsletterForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = this.querySelector('input').value;
+                alert(`Thank you for subscribing with ${email}! You'll receive our next update.`);
+                this.querySelector('input').value = '';
+            });
+            
+            // Smooth scrolling
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                    
+                    navLinks.classList.remove('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
